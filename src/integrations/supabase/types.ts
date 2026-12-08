@@ -23,6 +23,7 @@ export type Database = {
           updated_by: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           lesson_id: string
           slot: string
@@ -52,6 +53,7 @@ export type Database = {
           last_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_provider?: string | null
           avatar_url?: string | null
@@ -76,31 +78,32 @@ export type Database = {
       }
       user_progress: {
         Row: {
-          completed_lessons: Json
-          completed_projects: Json
+          completed_lessons: NonNullable<Json>
+          completed_projects: NonNullable<Json>
           created_at: string
           last_active_date: string | null
-          lesson_quiz_passed: Json
+          lesson_quiz_passed: NonNullable<Json>
           streak: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          completed_lessons?: Json
-          completed_projects?: Json
+          completed_lessons?: NonNullable<Json>
+          completed_projects?: NonNullable<Json>
           created_at?: string
           last_active_date?: string | null
-          lesson_quiz_passed?: Json
+          lesson_quiz_passed?: NonNullable<Json>
           streak?: number
           updated_at?: string
           user_id: string
         }
         Update: {
-          completed_lessons?: Json
-          completed_projects?: Json
+          completed_lessons?: NonNullable<Json>
+          completed_projects?: NonNullable<Json>
           created_at?: string
           last_active_date?: string | null
-          lesson_quiz_passed?: Json
+          lesson_quiz_passed?: NonNullable<Json>
           streak?: number
           updated_at?: string
           user_id?: string
@@ -114,6 +117,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -133,7 +137,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      delete_account: { Args: never; Returns: undefined }
+      delete_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       email_auth_provider: { Args: { _email: string }; Returns: string }
       has_role: {
         Args: {
@@ -142,7 +146,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_lesson_image_owner: { Args: never; Returns: boolean }
+      is_lesson_image_owner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
