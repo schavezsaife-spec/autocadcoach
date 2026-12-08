@@ -123,6 +123,14 @@ export const Route = createFileRoute("/api/chat")({
           .filter((m) => m.content.length > 0)
           .slice(-20);
         if (messages.length === 0 || messages[messages.length - 1].role !== "user") return invalid();
+        // Earlier tutor replies come from the browser and can't be trusted as
+        // real assistant turns. Forward them as clearly labeled user-side
+        // context so a caller cannot fabricate authoritative assistant messages.
+        const safeMessages = messages.map((m) =>
+          m.role === "assistant"
+            ? { role: "user" as const, content: `[Earlier tutor reply as reported by the student, unverified]\n${m.content}` }
+            : m,
+        );
         const lang = body.language === "es" ? "es" : "en";
         const systemContent =
           SYSTEM +
@@ -136,7 +144,7 @@ export const Route = createFileRoute("/api/chat")({
         // credentials (LOVABLE_API_KEY), not by the request's hostname.
         return chatWithBackup({
           systemContent,
-          messages,
+          messages: safeMessages,
           geminiKey: key,
           geminiModel: GEMINI_MODEL,
           useBackup: isBackupConfigured(),
