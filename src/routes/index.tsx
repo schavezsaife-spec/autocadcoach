@@ -70,7 +70,7 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "DraftLab",
           url: "https://autocadcoach.lovable.app",
-          logo: "https://autocadcoach.lovable.app/favicon.ico",
+          logo: "https://autocadcoach.com/apple-touch-icon.png?v=2",
           description: "Learn AutoCAD step by step with guided lessons, hands-on projects, quizzes, and an AI tutor.",
         }),
       },
