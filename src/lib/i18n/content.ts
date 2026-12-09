@@ -123,16 +123,18 @@ export function useLocalizedLessonImages(lessonId: string): LessonImageMap {
  * Full lesson for the viewer. Members-only lessons ship to the browser
  * without their body; it is fetched from the server for signed-in users.
  */
-export function useFullLesson(id: string, isMember: boolean, signedIn: boolean) {
+export function useFullLesson(id: string, isMember: boolean, signedIn: boolean, progressKey = "") {
   const lang = useActiveLanguage();
   const meta = useLocalizedLesson(id);
   const freeQuiz = useLocalizedLessonQuiz(id);
   const fetchLesson = useServerFn(getMemberLesson);
   const q = useQuery({
-    queryKey: ["member-lesson", id],
+    queryKey: ["member-lesson", id, progressKey],
     queryFn: () => fetchLesson({ data: { id } }),
     enabled: isMember && signedIn,
     staleTime: Infinity,
+    // A just-earned unlock may not be saved yet; re-ask briefly while locked.
+    refetchInterval: (query) => (query.state.data === null ? 3000 : false),
   });
   return useMemo(() => {
     if (!isMember || !meta) return { lesson: meta, quiz: freeQuiz, pending: false, failed: false };
@@ -150,15 +152,17 @@ export function useFullLesson(id: string, isMember: boolean, signedIn: boolean) 
 }
 
 /** Full project for the viewer; members-only steps come from the server. */
-export function useFullProject(id: string, isMember: boolean, signedIn: boolean) {
+export function useFullProject(id: string, isMember: boolean, signedIn: boolean, progressKey = "") {
   const lang = useActiveLanguage();
   const meta = useLocalizedProject(id);
   const fetchProject = useServerFn(getMemberProject);
   const q = useQuery({
-    queryKey: ["member-project", id],
+    queryKey: ["member-project", id, progressKey],
     queryFn: () => fetchProject({ data: { id } }),
     enabled: isMember && signedIn,
     staleTime: Infinity,
+    // A just-earned unlock may not be saved yet; re-ask briefly while locked.
+    refetchInterval: (query) => (query.state.data === null ? 3000 : false),
   });
   return useMemo(() => {
     if (!isMember || !meta) return { project: meta, pending: false, failed: false };

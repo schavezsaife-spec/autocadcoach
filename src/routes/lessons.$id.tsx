@@ -99,6 +99,8 @@ function LessonViewer() {
     id,
     isMemberLesson(id),
     isAuthed,
+    // Refetch when progress changes: the server only returns lessons the user has unlocked.
+    state.completedLessons.join(","),
   );
 
   // Never flash protected content before the session is known.

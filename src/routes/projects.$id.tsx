@@ -79,7 +79,13 @@ function ProjectViewer() {
   const [lightbox, setLightbox] = useState(false);
   const isAuthed = state.profile.isAuthenticated;
   const restricted = isProjectRestrictedForGuest(id, isAuthed);
-  const { project, pending: memberPending, failed: memberFailed } = useFullProject(id, isMemberProject(id), isAuthed);
+  const { project, pending: memberPending, failed: memberFailed } = useFullProject(
+    id,
+    isMemberProject(id),
+    isAuthed,
+    // Refetch when progress changes: the server only returns unlocked projects.
+    `${state.completedLessons.join(",")}|${state.completedProjects.join(",")}`,
+  );
   const projectImageKey = `project:${id}`;
   const lang = useActiveLanguage();
   // Same localized resolution as lessons: Spanish upload → English upload.
