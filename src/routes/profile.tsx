@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSupportEmail } from "@/lib/support-email";
 import i18n from "@/lib/i18n";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ const MAX_BYTES = 2 * 1024 * 1024; // 2MB
 function ProfilePage() {
   const { state, set, totalXp, progressPct, hydrated, signOut } = useCoach();
   const { t } = useTranslation(["profile", "common", "nav"]);
+  const supportEmail = useSupportEmail();
   const navigate = useNavigate();
   const p = state.profile;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -94,7 +96,7 @@ function ProfilePage() {
       toast.success(t("profile:accountDeleted"));
       navigate({ to: "/" });
     } catch {
-      toast.error(t("profile:deleteFailed"));
+      toast.error(t("profile:deleteFailed", { email: supportEmail }));
       setDeleting(false);
       setShowDeleteModal(false);
       setDeleteInput("");

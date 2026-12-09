@@ -378,7 +378,7 @@
     "photoUpdated": "Foto de perfil actualizada",
     "photoRemoved": "Foto eliminada",
     "accountDeleted": "Tu cuenta ha sido eliminada.",
-    "deleteFailed": "No se pudo eliminar la cuenta. Contacta con schavezsaife@gmail.com.",
+    "deleteFailed": "No se pudo eliminar la cuenta. Contacta con {{email}}.",
     "firstNameEmailRequired": "El nombre y el correo son obligatorios",
     "profileUpdated": "Perfil actualizado",
     "changePassword": "Cambiar contraseña",
@@ -408,7 +408,7 @@
       "aiTitle": "Conversaciones con la IA",
       "aiBody": "Los mensajes enviados al AI Coach se procesan en tiempo real y no se guardan en nuestros servidores. Tu historial de conversación existe solo en tu sesión del navegador y se borra cuando abandonas la página.",
       "contactTitle": "Contacto e informes",
-      "contactBody": "Si descubres una vulnerabilidad de seguridad o tienes dudas sobre tus datos, contáctanos en schavezsaife@gmail.com. Nos tomamos en serio todos los informes y respondemos en 48 horas."
+      "contactBody": "Si descubres una vulnerabilidad de seguridad o tienes dudas sobre tus datos, contáctanos en {{email}}. Nos tomamos en serio todos los informes y respondemos en 48 horas."
     }
   },
   "lessonEditor": {
@@ -629,7 +629,7 @@
     "trustAiTitle": "Conversaciones con la IA",
     "trustAiBody": "Los mensajes al AI Coach se procesan en tiempo real y no se guardan en nuestros servidores.",
     "trustReportsTitle": "Informes de seguridad",
-    "trustReportsBody": "¿Encontraste una vulnerabilidad? Escribe a schavezsaife@gmail.com — respondemos en 48 horas."
+    "trustReportsBody": "¿Encontraste una vulnerabilidad? Escribe a {{email}} — respondemos en 48 horas."
   },
   "meta": {
     "siteTagline": "Aprende AutoCAD practicando",

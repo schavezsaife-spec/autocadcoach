@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield, Lock, Server, Eye, RefreshCw, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SupportEmailLink, useSupportEmail } from "@/lib/support-email";
 
 export type LegalPage = "privacy" | "terms" | "cookies" | "trust" | null;
 
@@ -87,11 +88,11 @@ function PrivacyContent() {
       <Section title={t("sectionYourRights")}>
         <p>
           {t("privacyRights")}
-          <a href="mailto:schavezsaife@gmail.com" className="text-primary hover:underline"><strong>schavezsaife@gmail.com</strong></a>.
+          <SupportEmailLink className="text-primary hover:underline" />.
         </p>
       </Section>
       <Section title={t("sectionContact")}>
-        <p>{t("privacyContact")}<a href="mailto:schavezsaife@gmail.com" className="text-primary hover:underline"><strong>schavezsaife@gmail.com</strong></a>.</p>
+        <p>{t("privacyContact")}<SupportEmailLink className="text-primary hover:underline" />.</p>
       </Section>
     </>
   );
@@ -129,7 +130,7 @@ function TermsContent() {
         <p>{t("termsLiabilityBody")}</p>
       </Section>
       <Section title={t("sectionContact")}>
-        <p><a href="mailto:schavezsaife@gmail.com" className="text-primary hover:underline"><strong>schavezsaife@gmail.com</strong></a></p>
+        <p><SupportEmailLink className="text-primary hover:underline" /></p>
       </Section>
     </>
   );
@@ -160,7 +161,7 @@ function CookiesContent() {
         <p>{t("cookiesLocalBody")}</p>
       </Section>
       <Section title={t("sectionContact")}>
-        <p><a href="mailto:schavezsaife@gmail.com" className="text-primary hover:underline"><strong>schavezsaife@gmail.com</strong></a></p>
+        <p><SupportEmailLink className="text-primary hover:underline" /></p>
       </Section>
     </>
   );
@@ -168,13 +169,14 @@ function CookiesContent() {
 
 function TrustContent() {
   const { t } = useTranslation("legal");
+  const email = useSupportEmail();
   const pillars = [
     { icon: Lock, title: t("trustAuthTitle"), body: t("trustAuthBody") },
     { icon: Server, title: t("trustStorageTitle"), body: t("trustStorageBody") },
     { icon: Shield, title: t("trustAssetsTitle"), body: t("trustAssetsBody") },
     { icon: Eye, title: t("trustTrackingTitle"), body: t("trustTrackingBody") },
     { icon: RefreshCw, title: t("trustAiTitle"), body: t("trustAiBody") },
-    { icon: Mail, title: t("trustReportsTitle"), body: t("trustReportsBody") },
+    { icon: Mail, title: t("trustReportsTitle"), body: t("trustReportsBody", { email }) },
   ];
   return (
     <div className="grid gap-4 sm:grid-cols-2">

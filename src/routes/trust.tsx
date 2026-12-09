@@ -3,6 +3,7 @@ import { LogoMark } from "@/components/coach/Logo";
 import { Shield, Lock, Server, Eye, RefreshCw, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
+import { useSupportEmail } from "@/lib/support-email";
 import { TrademarkNotice } from "@/components/coach/TrademarkNotice";
 
 export const Route = createFileRoute("/trust")({
@@ -18,13 +19,14 @@ export const Route = createFileRoute("/trust")({
 
 function TrustPage() {
   const { t } = useTranslation(["trust", "common"]);
+  const email = useSupportEmail();
   const pillars = [
     { icon: Lock, title: t("trust:pillars.authTitle"), body: t("trust:pillars.authBody") },
     { icon: Server, title: t("trust:pillars.storageTitle"), body: t("trust:pillars.storageBody") },
     { icon: Shield, title: t("trust:pillars.assetsTitle"), body: t("trust:pillars.assetsBody") },
     { icon: Eye, title: t("trust:pillars.trackingTitle"), body: t("trust:pillars.trackingBody") },
     { icon: RefreshCw, title: t("trust:pillars.aiTitle"), body: t("trust:pillars.aiBody") },
-    { icon: Mail, title: t("trust:pillars.contactTitle"), body: t("trust:pillars.contactBody") },
+    { icon: Mail, title: t("trust:pillars.contactTitle"), body: t("trust:pillars.contactBody", { email }) },
   ];
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">

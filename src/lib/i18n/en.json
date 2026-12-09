@@ -378,7 +378,7 @@
     "photoUpdated": "Profile photo updated",
     "photoRemoved": "Photo removed",
     "accountDeleted": "Your account has been deleted.",
-    "deleteFailed": "Could not delete account. Please contact schavezsaife@gmail.com.",
+    "deleteFailed": "Could not delete account. Please contact {{email}}.",
     "firstNameEmailRequired": "First name and email are required",
     "profileUpdated": "Profile updated",
     "changePassword": "Change password",
@@ -408,7 +408,7 @@
       "aiTitle": "AI Conversations",
       "aiBody": "Messages sent to AI Coach are processed in real time and are not stored on our servers. Your conversation history exists only in your browser session and is cleared when you leave the page.",
       "contactTitle": "Contact & Reports",
-      "contactBody": "If you discover a security vulnerability or have concerns about your data, please contact us at schavezsaife@gmail.com. We take all reports seriously and aim to respond within 48 hours."
+      "contactBody": "If you discover a security vulnerability or have concerns about your data, please contact us at {{email}}. We take all reports seriously and aim to respond within 48 hours."
     }
   },
   "lessonEditor": {
@@ -629,7 +629,7 @@
     "trustAiTitle": "AI Conversations",
     "trustAiBody": "AI Coach messages are processed in real time and not stored on our servers.",
     "trustReportsTitle": "Security Reports",
-    "trustReportsBody": "Found a vulnerability? Email schavezsaife@gmail.com — we respond within 48 hours."
+    "trustReportsBody": "Found a vulnerability? Email {{email}} — we respond within 48 hours."
   },
   "meta": {
     "siteTagline": "Learn AutoCAD by doing",
