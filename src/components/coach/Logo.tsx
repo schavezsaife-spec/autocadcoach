@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import logoMark from "@/assets/logo-mark.png";
+import logoMarkAsset from "@/assets/draftlab-logo-mark.png.asset.json";
+const logoMark = logoMarkAsset.url;
 
 type Props = {
   className?: string;
