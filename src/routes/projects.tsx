@@ -32,7 +32,7 @@ export const Route = createFileRoute("/projects")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "AutoCAD Coach Projects",
+          name: "DraftLab Projects",
           itemListOrder: "https://schema.org/ItemListOrderAscending",
           numberOfItems: projects.length,
           itemListElement: projects.map((p, i) => ({

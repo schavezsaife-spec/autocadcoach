@@ -89,18 +89,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => {
     const tagline = i18n.t("meta:siteTagline");
     const desc = i18n.t("meta:siteDescription");
-    const title = `AutoCAD Coach — ${tagline}`;
+    const title = `DraftLab — ${tagline}`;
     return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title },
       { name: "description", content: desc },
-      { name: "author", content: "AutoCAD Coach" },
+      { name: "author", content: "DraftLab" },
       { property: "og:title", content: title },
       { property: "og:description", content: desc },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "AutoCAD Coach" },
+      { property: "og:site_name", content: "DraftLab" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: title },

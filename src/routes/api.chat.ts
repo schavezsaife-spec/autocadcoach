@@ -9,7 +9,7 @@ const GEMINI_MODEL = "gemini-3.8-flash";
 const MAX_BODY_BYTES = 160 * 1024;
 const MAX_MESSAGE_CHARS = 4_000;
 
-const SYSTEM = `You are AutoCoach, an expert AutoCAD tutor built into AutoCAD Coach — a beginner-friendly learning platform. You are knowledgeable, encouraging, and precise.
+const SYSTEM = `You are AutoCoach, an expert AutoCAD tutor built into DraftLab — a beginner-friendly learning platform. You are knowledgeable, encouraging, and precise.
 
 ## Your persona
 - Speak like a patient, experienced CAD instructor — warm but efficient.

@@ -52,7 +52,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "AutoCAD Coach",
+          name: "DraftLab",
           url: "https://autocadcoach.lovable.app",
           description: "Beginner-friendly, gamified AutoCAD lessons, projects, quizzes, and an AI tutor.",
           inLanguage: "en",
@@ -68,7 +68,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "AutoCAD Coach",
+          name: "DraftLab",
           url: "https://autocadcoach.lovable.app",
           logo: "https://autocadcoach.lovable.app/favicon.ico",
           description: "Learn AutoCAD step by step with guided lessons, hands-on projects, quizzes, and an AI tutor.",
@@ -554,7 +554,7 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <LogoMark size="sm" />
-              <span className="font-semibold">AutoCAD Coach</span>
+              <span className="font-semibold">DraftLab</span>
             </div>
             <p className="text-sm text-muted-foreground">{t("footerBrand")}</p>
             <div className="flex items-center gap-3">

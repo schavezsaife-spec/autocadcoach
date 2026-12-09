@@ -5,7 +5,7 @@ import { Award, CheckCircle2, Target, BookOpen, ClipboardList, Clock } from "luc
 
 const TITLE = "AutoCAD Certification Guide — Certified Professional Exam Roadmap";
 const DESC =
-  "A step-by-step study guide for the AutoCAD Certified Professional exam. Learn the requirements, exam objectives, and how AutoCAD Coach lessons map to each skill.";
+  "A step-by-step study guide for the AutoCAD Certified Professional exam. Learn the requirements, exam objectives, and how DraftLab lessons map to each skill.";
 const URL = "https://autocadcoach.lovable.app/certification";
 
 export const Route = createFileRoute("/certification")({
@@ -29,8 +29,8 @@ export const Route = createFileRoute("/certification")({
           headline: TITLE,
           description: DESC,
           mainEntityOfPage: URL,
-          author: { "@type": "Organization", name: "AutoCAD Coach" },
-          publisher: { "@type": "Organization", name: "AutoCAD Coach" },
+          author: { "@type": "Organization", name: "DraftLab" },
+          publisher: { "@type": "Organization", name: "DraftLab" },
         }),
       },
       {
@@ -60,7 +60,7 @@ export const Route = createFileRoute("/certification")({
               name: "How much experience do I need before taking it?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Autodesk recommends around 400 hours of hands-on AutoCAD experience. Working through the AutoCAD Coach lesson path plus the practice projects covers the core skills tested.",
+                text: "Autodesk recommends around 400 hours of hands-on AutoCAD experience. Working through the DraftLab lesson path plus the practice projects covers the core skills tested.",
               },
             },
           ],
@@ -118,7 +118,7 @@ function CertificationPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <LogoMark size="sm" />
-            <span className="font-semibold">AutoCAD Coach</span>
+            <span className="font-semibold">DraftLab</span>
           </Link>
           <Link to="/lessons" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Start lessons →
@@ -137,7 +137,7 @@ function CertificationPage() {
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
               A practical roadmap to the <strong>AutoCAD Certified Professional</strong> exam — what it covers,
-              how it's scored, and exactly which AutoCAD Coach lessons prepare you for each objective.
+              how it's scored, and exactly which DraftLab lessons prepare you for each objective.
             </p>
           </div>
         </section>
@@ -176,7 +176,7 @@ function CertificationPage() {
             <p className="text-muted-foreground">
               The AutoCAD Certified Professional exam is performance-based: you complete real tasks inside a
               live AutoCAD environment. Autodesk groups the tested skills into six broad areas. The table
-              below maps each objective to the AutoCAD Coach lessons that build the underlying skill.
+              below maps each objective to the DraftLab lessons that build the underlying skill.
             </p>
           </div>
         </section>
@@ -227,7 +227,7 @@ function CertificationPage() {
             <ol className="mt-4 space-y-3 text-muted-foreground">
               <li>
                 <strong className="text-foreground">Week 1 — Foundations.</strong> Interface, navigation,
-                units, and basic drawing objects. Finish the first four AutoCAD Coach lessons and reproduce
+                units, and basic drawing objects. Finish the first four DraftLab lessons and reproduce
                 each example twice from scratch.
               </li>
               <li>
@@ -271,7 +271,7 @@ function CertificationPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl font-bold">Ready to start preparing?</h2>
             <p className="mt-3 text-muted-foreground">
-              Work through the AutoCAD Coach lesson path — each lesson maps to a real exam objective and ends
+              Work through the DraftLab lesson path — each lesson maps to a real exam objective and ends
               with a hands-on task.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -294,7 +294,7 @@ function CertificationPage() {
 
       <footer className="border-t border-border py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} AutoCAD Coach
+          © {new Date().getFullYear()} DraftLab
         </div>
         <TrademarkNotice className="max-w-4xl mx-auto mt-3 text-center" />
       </footer>

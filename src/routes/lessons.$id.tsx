@@ -27,7 +27,7 @@ export const Route = createFileRoute("/lessons/$id")({
   head: ({ params }) => {
     const lesson = lessons.find((l) => l.id === params.id);
     const url = `https://autocadcoach.lovable.app/lessons/${params.id}`;
-    const title = lesson ? `${lesson.title} — AutoCAD Coach` : i18n.t("meta:lessonFallbackTitle");
+    const title = lesson ? `${lesson.title} — DraftLab` : i18n.t("meta:lessonFallbackTitle");
     const description = lesson?.description ?? i18n.t("meta:lessonFallbackDesc");
     return {
       meta: [
@@ -57,12 +57,12 @@ export const Route = createFileRoute("/lessons/$id")({
                 about: "AutoCAD",
                 isPartOf: {
                   "@type": "Course",
-                  name: "AutoCAD Coach",
+                  name: "DraftLab",
                   url: "https://autocadcoach.lovable.app/lessons",
                 },
                 provider: {
                   "@type": "Organization",
-                  name: "AutoCAD Coach",
+                  name: "DraftLab",
                   url: "https://autocadcoach.lovable.app",
                 },
               }),

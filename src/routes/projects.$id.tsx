@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/$id")({
   head: ({ params }) => {
     const project = projects.find((p) => p.id === params.id);
     const url = `https://autocadcoach.lovable.app/projects/${params.id}`;
-    const title = project ? `${project.title} — AutoCAD Coach` : i18n.t("meta:projectFallbackTitle");
+    const title = project ? `${project.title} — DraftLab` : i18n.t("meta:projectFallbackTitle");
     const description = project?.description ?? i18n.t("meta:projectFallbackDesc");
     return {
       meta: [

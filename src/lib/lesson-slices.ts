@@ -35,7 +35,7 @@ import r5c6 from "@/assets/slices/asset_r5_c6.png.asset.json";
 import r5c7 from "@/assets/slices/asset_r5_c7.png.asset.json";
 
 /**
- * Asset library uploaded as the AutoCAD Coach lesson visuals. Each slice is
+ * Asset library uploaded as the DraftLab lesson visuals. Each slice is
  * a labelled annotated screenshot of a specific concept; we reuse the same
  * image across lessons that reference the same concept rather than uploading
  * duplicates.

@@ -32,7 +32,7 @@ function TrustPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <LogoMark size="sm" />
-            <span className="font-semibold">AutoCAD Coach</span>
+            <span className="font-semibold">DraftLab</span>
           </div>
           <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             {t("common:backToHome")}
@@ -87,7 +87,7 @@ function TrustPage() {
             <span>{t("trust:footerCookies")}</span>
             <span className="text-foreground font-medium">{t("trust:footerTrust")}</span>
           </div>
-          <div>© {new Date().getFullYear()} AutoCAD Coach</div>
+          <div>© {new Date().getFullYear()} DraftLab</div>
         </div>
         <TrademarkNotice className="max-w-6xl mx-auto mt-4 text-center sm:text-left" />
       </footer>

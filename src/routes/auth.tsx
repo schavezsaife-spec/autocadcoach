@@ -307,7 +307,7 @@ function AuthPage() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground mt-6">
-          © {new Date().getFullYear()} AutoCAD Coach
+          © {new Date().getFullYear()} DraftLab
         </p>
       </div>
     </div>

@@ -39,7 +39,7 @@ export function Logo({ className, iconOnly, size = "md", asLink = true }: Props)
       {!iconOnly && (
         <span className="flex flex-col leading-none min-w-0">
           <span className={cn("font-semibold tracking-tight text-foreground truncate", s.text)}>
-            AutoCAD <span className="text-primary">Coach</span>
+            Draft<span className="text-primary">Lab</span>
           </span>
           <span
             className={cn(

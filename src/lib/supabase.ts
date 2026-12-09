@@ -1,5 +1,5 @@
 /**
- * Supabase client for AutoCAD Coach.
+ * Supabase client for DraftLab.
  *
  * This project is connected to Lovable Cloud, so the Supabase client lives at
  * `@/integrations/supabase/client` and is configured automatically from the
