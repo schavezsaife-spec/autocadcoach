@@ -45,7 +45,11 @@ export const Route = createFileRoute("/")({
           "https://draftlab.space/og-image.png?v=2",
       },
     ],
-    links: [{ rel: "canonical", href: "https://draftlab.space/" }],
+    links: [
+      { rel: "canonical", href: "https://draftlab.space/" },
+      { rel: "alternate", hrefLang: "es", href: "https://draftlab.space/aprender-autocad" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://draftlab.space/" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -622,6 +626,15 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
                   className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
                 >
                   {t("nav:chat", { ns: "nav" })}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/aprender-autocad"
+                  hrefLang="es"
+                  className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                >
+                  {t("footerSpanishCourse")}
                 </Link>
               </li>
             </ul>

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AprenderAutocadRouteImport } from './routes/aprender-autocad'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CertificationRouteImport } from './routes/certification'
 import { Route as ChatRouteImport } from './routes/chat'
@@ -30,6 +31,11 @@ import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AprenderAutocadRoute = AprenderAutocadRouteImport.update({
+  id: '/aprender-autocad',
+  path: '/aprender-autocad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -115,6 +121,7 @@ const ProjectsIdRoute = ProjectsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
@@ -154,6 +162,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aprender-autocad'
     | '/auth'
     | '/certification'
     | '/chat'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aprender-autocad'
     | '/auth'
     | '/certification'
     | '/chat'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/aprender-autocad'
     | '/auth'
     | '/certification'
     | '/chat'
@@ -233,6 +245,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AprenderAutocadRoute: typeof AprenderAutocadRoute
   AuthRoute: typeof AuthRoute
   CertificationRoute: typeof CertificationRoute
   ChatRoute: typeof ChatRoute
@@ -256,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aprender-autocad': {
+      id: '/aprender-autocad'
+      path: '/aprender-autocad'
+      fullPath: '/aprender-autocad'
+      preLoaderRoute: typeof AprenderAutocadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -398,6 +418,7 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AprenderAutocadRoute: AprenderAutocadRoute,
   AuthRoute: AuthRoute,
   CertificationRoute: CertificationRoute,
   ChatRoute: ChatRoute,
