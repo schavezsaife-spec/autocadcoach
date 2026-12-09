@@ -36,6 +36,7 @@ export const Route = createFileRoute("/aprender-autocad")({
     links: [
       { rel: "canonical", href: URL },
       { rel: "alternate", hrefLang: "es", href: URL },
+      { rel: "alternate", hrefLang: "en", href: "https://draftlab.space/autocad-for-beginners" },
       { rel: "alternate", hrefLang: "x-default", href: "https://draftlab.space/" },
     ],
     scripts: [
@@ -183,7 +184,7 @@ function AprenderAutoCADPage() {
           </Link>
           <div className="flex items-center gap-4">
             <Link
-              to="/"
+              to="/autocad-for-beginners"
               hrefLang="en"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >

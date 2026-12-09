@@ -637,6 +637,15 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
                   {t("footerSpanishCourse")}
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/autocad-for-beginners"
+                  hrefLang="en"
+                  className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                >
+                  {t("footerBeginnersCourse")}
+                </Link>
+              </li>
             </ul>
           </div>
 

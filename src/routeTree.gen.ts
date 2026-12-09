@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AprenderAutocadRouteImport } from './routes/aprender-autocad'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AutocadForBeginnersRouteImport } from './routes/autocad-for-beginners'
 import { Route as CertificationRouteImport } from './routes/certification'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -41,6 +42,11 @@ const AprenderAutocadRoute = AprenderAutocadRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutocadForBeginnersRoute = AutocadForBeginnersRouteImport.update({
+  id: '/autocad-for-beginners',
+  path: '/autocad-for-beginners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CertificationRoute = CertificationRouteImport.update({
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
+  '/autocad-for-beginners': typeof AutocadForBeginnersRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
+  '/autocad-for-beginners': typeof AutocadForBeginnersRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aprender-autocad': typeof AprenderAutocadRoute
   '/auth': typeof AuthRoute
+  '/autocad-for-beginners': typeof AutocadForBeginnersRoute
   '/certification': typeof CertificationRoute
   '/chat': typeof ChatRoute
   '/dashboard': typeof DashboardRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aprender-autocad'
     | '/auth'
+    | '/autocad-for-beginners'
     | '/certification'
     | '/chat'
     | '/dashboard'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aprender-autocad'
     | '/auth'
+    | '/autocad-for-beginners'
     | '/certification'
     | '/chat'
     | '/dashboard'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aprender-autocad'
     | '/auth'
+    | '/autocad-for-beginners'
     | '/certification'
     | '/chat'
     | '/dashboard'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AprenderAutocadRoute: typeof AprenderAutocadRoute
   AuthRoute: typeof AuthRoute
+  AutocadForBeginnersRoute: typeof AutocadForBeginnersRoute
   CertificationRoute: typeof CertificationRoute
   ChatRoute: typeof ChatRoute
   DashboardRoute: typeof DashboardRoute
@@ -283,6 +296,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/autocad-for-beginners': {
+      id: '/autocad-for-beginners'
+      path: '/autocad-for-beginners'
+      fullPath: '/autocad-for-beginners'
+      preLoaderRoute: typeof AutocadForBeginnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/certification': {
@@ -420,6 +440,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AprenderAutocadRoute: AprenderAutocadRoute,
   AuthRoute: AuthRoute,
+  AutocadForBeginnersRoute: AutocadForBeginnersRoute,
   CertificationRoute: CertificationRoute,
   ChatRoute: ChatRoute,
   DashboardRoute: DashboardRoute,

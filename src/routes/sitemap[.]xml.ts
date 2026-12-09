@@ -17,6 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/aprender-autocad", changefreq: "weekly", priority: "0.9" },
+          { path: "/autocad-for-beginners", changefreq: "weekly", priority: "0.9" },
           { path: "/lessons", changefreq: "weekly", priority: "0.8" },
           { path: "/projects", changefreq: "weekly", priority: "0.8" },
           { path: "/chat", changefreq: "weekly", priority: "0.6" },
