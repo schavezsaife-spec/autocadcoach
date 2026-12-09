@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { lessons, type RichLesson } from "@/lib/coach-data";
-import { useLocalizedLesson, useLocalizedLessons, useLocalizedLessonQuiz } from "@/lib/i18n/content";
+import { useLocalizedLessons, useFullLesson } from "@/lib/i18n/content";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { useCoach } from "@/lib/coach-store";
@@ -17,7 +17,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, AlertCircle, Target, Tr
 import { toast } from "sonner";
 import { GuestBanner, AuthRequiredAction } from "@/components/coach/AuthPrompt";
 import { GuestContentGate } from "@/components/coach/GuestContentGate";
-import { isLessonRestrictedForGuest } from "@/lib/access-config";
+import { isLessonRestrictedForGuest, isMemberLesson } from "@/lib/access-config";
 import { cn } from "@/lib/utils";
 
 export type ActiveLightboxImage = { src: string; alt: string } | null;
@@ -94,9 +94,12 @@ function LessonViewer() {
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [id]);
 
-  const lesson = useLocalizedLesson(id);
-  const quizQuestions = useLocalizedLessonQuiz(id);
   const restricted = isLessonRestrictedForGuest(id, isAuthed);
+  const { lesson, quiz: quizQuestions, pending: memberPending, failed: memberFailed } = useFullLesson(
+    id,
+    isMemberLesson(id),
+    isAuthed,
+  );
 
   // Never flash protected content before the session is known.
   if (!hydrated) {
@@ -109,7 +112,17 @@ function LessonViewer() {
     );
   }
 
-  if (!lesson) {
+  if (memberPending) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 space-y-6 animate-pulse">
+        <div className="h-6 w-40 rounded-lg bg-card border border-border" />
+        <div className="h-10 w-3/4 rounded-lg bg-card border border-border" />
+        <div className="h-64 rounded-2xl bg-card border border-border" />
+      </div>
+    );
+  }
+
+  if (!lesson || memberFailed) {
     return (
       <div className="p-10">
         <p>{t("lessons:notFound")}</p>
@@ -180,10 +193,8 @@ function LessonViewer() {
           <div className="space-y-4 pt-2">
             <div className="rounded-2xl bg-card border border-border p-4 sm:p-5 space-y-3">
               <div className="font-semibold">{lesson.tag}</div>
-              {lesson.steps.slice(0, 6).map((st, i) => (
-                <p key={i} className="text-sm text-muted-foreground">
-                  {typeof st === "string" ? st : (st as { title?: string }).title}
-                </p>
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-3 rounded bg-muted" style={{ width: `${90 - i * 12}%` }} />
               ))}
             </div>
             <div className="rounded-2xl bg-card border border-border h-40" />
@@ -703,7 +714,7 @@ function BeforeAfter({
   );
 }
 
-type Q = ReturnType<typeof useLocalizedLessonQuiz>[number];
+type Q = import("@/lib/coach-data").LessonQuizQ;
 
 function LessonQuiz({
   lessonId,

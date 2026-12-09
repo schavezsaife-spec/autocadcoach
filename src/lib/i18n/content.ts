@@ -3,6 +3,9 @@
 // Spanish translation is missing.
 
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getMemberLesson, getMemberProject } from "@/lib/member-content.functions";
 import { useTranslation } from "react-i18next";
 import {
   lessons as lessonsEn,
@@ -114,4 +117,54 @@ export function useLocalizedLessonImages(lessonId: string): LessonImageMap {
     }
     return pickLocalizedImages(raw, lang);
   }, [raw, lang, lessonId]);
+}
+
+/**
+ * Full lesson for the viewer. Members-only lessons ship to the browser
+ * without their body; it is fetched from the server for signed-in users.
+ */
+export function useFullLesson(id: string, isMember: boolean, signedIn: boolean) {
+  const lang = useActiveLanguage();
+  const meta = useLocalizedLesson(id);
+  const freeQuiz = useLocalizedLessonQuiz(id);
+  const fetchLesson = useServerFn(getMemberLesson);
+  const q = useQuery({
+    queryKey: ["member-lesson", id],
+    queryFn: () => fetchLesson({ data: { id } }),
+    enabled: isMember && signedIn,
+    staleTime: Infinity,
+  });
+  return useMemo(() => {
+    if (!isMember || !meta) return { lesson: meta, quiz: freeQuiz, pending: false, failed: false };
+    const d = q.data;
+    if (!d) return { lesson: meta, quiz: [] as LessonQuizQ[], pending: q.isLoading, failed: q.isError };
+    const base = lessonsEn.find((l) => l.id === id);
+    let full: Lesson = { ...(base ?? meta), ...d.body };
+    let quiz = d.quiz;
+    if (lang === "es") {
+      full = mergeLesson(full, { ...lessonsEs[id], ...(d.es ?? {}) }, d.richEs ?? undefined);
+      quiz = mergeQuiz(quiz, d.quizEs ?? undefined);
+    }
+    return { lesson: full, quiz, pending: false, failed: false };
+  }, [isMember, meta, freeQuiz, q.data, q.isLoading, q.isError, lang, id]);
+}
+
+/** Full project for the viewer; members-only steps come from the server. */
+export function useFullProject(id: string, isMember: boolean, signedIn: boolean) {
+  const lang = useActiveLanguage();
+  const meta = useLocalizedProject(id);
+  const fetchProject = useServerFn(getMemberProject);
+  const q = useQuery({
+    queryKey: ["member-project", id],
+    queryFn: () => fetchProject({ data: { id } }),
+    enabled: isMember && signedIn,
+    staleTime: Infinity,
+  });
+  return useMemo(() => {
+    if (!isMember || !meta) return { project: meta, pending: false, failed: false };
+    const d = q.data;
+    if (!d) return { project: meta, pending: q.isLoading, failed: q.isError };
+    const steps = lang === "es" && d.stepsEs ? d.stepsEs : d.steps;
+    return { project: { ...meta, steps }, pending: false, failed: false };
+  }, [isMember, meta, q.data, q.isLoading, q.isError, lang]);
 }

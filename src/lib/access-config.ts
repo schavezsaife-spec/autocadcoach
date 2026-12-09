@@ -45,6 +45,17 @@ export function isProjectRestrictedForGuest(id: string, isAuthenticated: boolean
   return !canGuestAccessProject(idx);
 }
 
+/** Members-only content ships without its body; signed-in users fetch it. */
+export function isMemberLesson(id: string): boolean {
+  const idx = getLessonIndex(id);
+  return idx !== -1 && !canGuestAccessLesson(idx);
+}
+
+export function isMemberProject(id: string): boolean {
+  const idx = getProjectIndex(id);
+  return idx !== -1 && !canGuestAccessProject(idx);
+}
+
 export const POST_AUTH_KEY = "acc:postAuthRedirect";
 
 /** Only ever allow same-origin, absolute in-app paths. */

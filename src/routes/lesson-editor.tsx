@@ -2,6 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { lessons } from "@/lib/coach-data";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getMemberLesson } from "@/lib/member-content.functions";
+import { isMemberLesson } from "@/lib/access-config";
 import { lessonsEs, richLessonsEs, mergeLesson } from "@/lib/coach-data.es";
 import { useIsOwner } from "@/lib/owner";
 import {
@@ -62,14 +66,29 @@ function LessonEditor() {
   const [editorLanguage, setEditorLanguage] = useState<EditorLanguage>("en");
   const images = useLessonImages(lessonId);
 
-  const baseLesson = lessons.find((l) => l.id === lessonId);
-  const hasEsTranslation = Boolean(lessonsEs[lessonId] || richLessonsEs[lessonId]);
+  const fetchMember = useServerFn(getMemberLesson);
+  const memberQ = useQuery({
+    queryKey: ["member-lesson", lessonId],
+    queryFn: () => fetchMember({ data: { id: lessonId } }),
+    enabled: isOwner && isMemberLesson(lessonId),
+    staleTime: Infinity,
+  });
+  const metaLesson = lessons.find((l) => l.id === lessonId);
+  const member = memberQ.data;
+  const baseLesson = useMemo(
+    () => (metaLesson && member ? { ...metaLesson, ...member.body } : metaLesson),
+    [metaLesson, member],
+  );
+  const esFields = { ...lessonsEs[lessonId], ...(member?.es ?? {}) };
+  const esRich = member?.richEs ?? richLessonsEs[lessonId];
+  const hasEsTranslation = Boolean(lessonsEs[lessonId] || richLessonsEs[lessonId] || member?.es || member?.richEs);
   // Content context follows the editing language, never the site language.
   const lesson = useMemo(() => {
     if (!baseLesson) return undefined;
     if (editorLanguage === "en") return baseLesson;
-    return mergeLesson(baseLesson, lessonsEs[baseLesson.id], richLessonsEs[baseLesson.id]);
-  }, [baseLesson, editorLanguage]);
+    return mergeLesson(baseLesson, esFields, esRich ?? undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseLesson, editorLanguage, member]);
 
   // Slot list derives from the real lesson structure, so counts never include
   // image locations that do not exist.

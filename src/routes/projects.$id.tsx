@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { projects } from "@/lib/coach-data";
-import { useLocalizedProject, useLocalizedLessonImages, useActiveLanguage } from "@/lib/i18n/content";
+import { useFullProject, useLocalizedLessonImages, useActiveLanguage } from "@/lib/i18n/content";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { useCoach } from "@/lib/coach-store";
@@ -16,7 +16,7 @@ import { CheckCircle2, RotateCcw, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { GuestBanner, AuthRequiredAction } from "@/components/coach/AuthPrompt";
 import { GuestContentGate } from "@/components/coach/GuestContentGate";
-import { isProjectRestrictedForGuest } from "@/lib/access-config";
+import { isProjectRestrictedForGuest, isMemberProject } from "@/lib/access-config";
 import { useProjectUnlocks } from "@/lib/use-project-unlocks";
 import { ProjectLockDetails, ProjectStatusBadge } from "@/components/coach/ProjectUnlockStatus";
 import { Lock } from "lucide-react";
@@ -55,6 +55,7 @@ export const Route = createFileRoute("/projects/$id")({
                   { "@type": "HowToTool", name: "AutoCAD" },
                   ...project.skills.map((s) => ({ "@type": "HowToTool", name: s })),
                 ],
+                // Members-only projects ship without steps, so this stays empty for them.
                 step: project.steps.map((s, i) => ({
                   "@type": "HowToStep",
                   position: i + 1,
@@ -77,8 +78,8 @@ function ProjectViewer() {
   const { t } = useTranslation(["projects", "common", "gate"]);
   const [lightbox, setLightbox] = useState(false);
   const isAuthed = state.profile.isAuthenticated;
-  const project = useLocalizedProject(id);
   const restricted = isProjectRestrictedForGuest(id, isAuthed);
+  const { project, pending: memberPending, failed: memberFailed } = useFullProject(id, isMemberProject(id), isAuthed);
   const projectImageKey = `project:${id}`;
   const lang = useActiveLanguage();
   // Same localized resolution as lessons: Spanish upload → English upload.
@@ -96,7 +97,17 @@ function ProjectViewer() {
     );
   }
 
-  if (!project) {
+  if (memberPending) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 space-y-6 animate-pulse">
+        <div className="h-6 w-40 rounded-lg bg-card border border-border" />
+        <div className="h-10 w-3/4 rounded-lg bg-card border border-border" />
+        <div className="h-64 rounded-2xl bg-card border border-border" />
+      </div>
+    );
+  }
+
+  if (!project || memberFailed) {
     return (
       <div className="p-10">
         {t("projects:notFound")} <Link to="/projects" className="text-primary underline">{t("projects:backToProjects")}</Link>
@@ -168,10 +179,10 @@ function ProjectViewer() {
               <div className="rounded-2xl bg-card border border-border p-4 sm:p-5">
                 <div className="font-semibold mb-3">{t("projects:buildSteps")}</div>
                 <ol className="space-y-2 text-sm">
-                  {project.steps.map((s, i) => (
-                    <li key={i} className="flex gap-3">
+                  {[0, 1, 2].map((i) => (
+                    <li key={i} className="flex gap-3 items-center">
                       <span className="size-6 rounded-full bg-primary/15 text-primary grid place-items-center text-xs font-semibold shrink-0">{i + 1}</span>
-                      <span>{s}</span>
+                      <span className="h-3 rounded bg-muted flex-1" />
                     </li>
                   ))}
                 </ol>
