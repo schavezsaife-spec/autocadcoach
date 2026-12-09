@@ -37,12 +37,12 @@ export const Route = createFileRoute("/")({
       {
         property: "og:image",
         content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c34db357-66a1-4d0b-9678-b9c5ec020b31/id-preview-5fb7824d--8632cfb9-7250-4303-8743-52e798c5ee97.lovable.app-1780874944187.png",
+          "https://autocadcoach.com/og-image.png?v=2",
       },
       {
         name: "twitter:image",
         content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c34db357-66a1-4d0b-9678-b9c5ec020b31/id-preview-5fb7824d--8632cfb9-7250-4303-8743-52e798c5ee97.lovable.app-1780874944187.png",
+          "https://autocadcoach.com/og-image.png?v=2",
       },
     ],
     links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/" }],
