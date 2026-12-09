@@ -6,7 +6,7 @@ import { Award, CheckCircle2, Target, BookOpen, ClipboardList, Clock } from "luc
 const TITLE = "AutoCAD Certification Guide — Certified Professional Exam Roadmap";
 const DESC =
   "A step-by-step study guide for the AutoCAD Certified Professional exam. Learn the requirements, exam objectives, and how DraftLab lessons map to each skill.";
-const URL = "https://autocadcoach.lovable.app/certification";
+const URL = "https://draftlab.space/certification";
 
 export const Route = createFileRoute("/certification")({
   head: () => ({

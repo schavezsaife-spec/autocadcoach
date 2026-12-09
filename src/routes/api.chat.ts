@@ -9,7 +9,7 @@ const GEMINI_MODEL = "gemini-3.8-flash";
 const MAX_BODY_BYTES = 160 * 1024;
 const MAX_MESSAGE_CHARS = 4_000;
 
-const SYSTEM = `You are AutoCoach, an expert AutoCAD tutor built into DraftLab — a beginner-friendly learning platform. You are knowledgeable, encouraging, and precise.
+const SYSTEM = `You are AI Coach, an expert AutoCAD tutor built into DraftLab — a beginner-friendly learning platform. You are knowledgeable, encouraging, and precise.
 
 ## Your persona
 - Speak like a patient, experienced CAD instructor — warm but efficient.
@@ -70,7 +70,7 @@ export const Route = createFileRoute("/api/chat")({
         const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
         if (!token) {
           return Response.json(
-            { error: "You need to be signed in to chat with AutoCoach." },
+            { error: "You need to be signed in to chat with AI Coach." },
             { status: 401 },
           );
         }
@@ -89,7 +89,7 @@ export const Route = createFileRoute("/api/chat")({
         const rl = checkRateLimit(userData.user.id);
         if (!rl.ok) {
           return Response.json(
-            { error: "AutoCoach is getting a lot of questions — try again shortly." },
+            { error: "AI Coach is getting a lot of questions — try again shortly." },
             { status: 429, headers: { "Retry-After": String(rl.retryAfter) } },
           );
         }
@@ -97,7 +97,7 @@ export const Route = createFileRoute("/api/chat")({
         const key = process.env.GEMINI_API_KEY;
         if (!key) {
           console.error("[api/chat] GEMINI_API_KEY not set");
-          return Response.json({ error: "AutoCoach isn't configured yet." }, { status: 500 });
+          return Response.json({ error: "AI Coach isn't configured yet." }, { status: 500 });
         }
         const invalid = () => Response.json({ error: "Invalid request." }, { status: 400 });
         const tooLarge = () => Response.json({ error: "Message too long." }, { status: 413 });
@@ -139,7 +139,7 @@ export const Route = createFileRoute("/api/chat")({
             : "\n\n## Language\n- Respond in English.");
 
         // Primary: Gemini. Backup: Lovable AI, running on this same server, so it
-        // works on every hostname we serve (lovable.app and autocadcoach.com).
+        // works on every hostname we serve (lovable.app and custom domains).
         // The backup is selected by whether the server actually has its
         // credentials (LOVABLE_API_KEY), not by the request's hostname.
         return chatWithBackup({

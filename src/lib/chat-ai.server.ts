@@ -32,9 +32,9 @@ const isTimeout = (err: unknown) =>
   err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
 
 const timeoutResponse = () =>
-  Response.json({ error: "AutoCoach took too long — please try again." }, { status: 504 });
+  Response.json({ error: "AI Coach took too long — please try again." }, { status: 504 });
 const snag = () =>
-  Response.json({ error: "AutoCoach hit a snag — please try again." }, { status: 502 });
+  Response.json({ error: "AI Coach hit a snag — please try again." }, { status: 502 });
 
 // Map backup failures to distinct statuses so configuration, authentication,
 // rate-limit and credit problems are never reported as "busy" or "timed out".
@@ -42,14 +42,14 @@ function backupErrorResponse(err: unknown, reason: string, ms: number): Response
   if (err instanceof RateLimitError) {
     console.error("[api/chat] backup rate_limited ms", ms, "reason", reason);
     return Response.json(
-      { error: "AutoCoach is getting a lot of questions — try again shortly." },
+      { error: "AI Coach is getting a lot of questions — try again shortly." },
       { status: 429 },
     );
   }
   if (err instanceof PaymentRequiredError) {
     console.error("[api/chat] backup payment_required ms", ms, "reason", reason);
     return Response.json(
-      { error: "AutoCoach is out of credits right now — please try again later." },
+      { error: "AI Coach is out of credits right now — please try again later." },
       { status: 402 },
     );
   }
@@ -59,7 +59,7 @@ function backupErrorResponse(err: unknown, reason: string, ms: number): Response
     err instanceof PermissionDeniedError
   ) {
     console.error("[api/chat] backup auth/config error", err.code, "ms", ms, "reason", reason);
-    return Response.json({ error: "AutoCoach isn't configured yet." }, { status: 500 });
+    return Response.json({ error: "AI Coach isn't configured yet." }, { status: 500 });
   }
   console.error(
     "[api/chat] backup failed",
@@ -157,7 +157,7 @@ export async function chatWithBackup(opts: {
     if (res.status === 429) {
       console.error("[api/chat] gemini rate limited 429", errBody);
       return Response.json(
-        { error: "AutoCoach is getting a lot of questions — try again shortly." },
+        { error: "AI Coach is getting a lot of questions — try again shortly." },
         { status: 429 },
       );
     }

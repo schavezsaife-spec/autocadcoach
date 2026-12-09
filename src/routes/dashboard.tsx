@@ -26,9 +26,9 @@ export const Route = createFileRoute("/dashboard")({
       },
       { name: "robots", content: "noindex,nofollow" },
       { property: "og:title", content: i18n.t("meta:dashboardTitle") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/dashboard" },
+      { property: "og:url", content: "https://draftlab.space/dashboard" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/dashboard" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/dashboard" }],
   }),
   component: DashboardPage,
 });

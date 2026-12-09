@@ -32,20 +32,20 @@ export const Route = createFileRoute("/")({
       { name: "description", content: i18n.t("meta:homeDesc") },
       { property: "og:title", content: i18n.t("meta:homeTitle") },
       { property: "og:description", content: i18n.t("meta:homeDesc") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/" },
+      { property: "og:url", content: "https://draftlab.space/" },
       { property: "og:type", content: "website" },
       {
         property: "og:image",
         content:
-          "https://autocadcoach.com/og-image.png?v=2",
+          "https://draftlab.space/og-image.png?v=2",
       },
       {
         name: "twitter:image",
         content:
-          "https://autocadcoach.com/og-image.png?v=2",
+          "https://draftlab.space/og-image.png?v=2",
       },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -53,12 +53,12 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "DraftLab",
-          url: "https://autocadcoach.lovable.app",
+          url: "https://draftlab.space",
           description: "Beginner-friendly, gamified AutoCAD lessons, projects, quizzes, and an AI tutor.",
           inLanguage: "en",
           potentialAction: {
             "@type": "SearchAction",
-            target: "https://autocadcoach.lovable.app/lessons?q={search_term_string}",
+            target: "https://draftlab.space/lessons?q={search_term_string}",
             "query-input": "required name=search_term_string",
           },
         }),
@@ -69,8 +69,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "DraftLab",
-          url: "https://autocadcoach.lovable.app",
-          logo: "https://autocadcoach.com/apple-touch-icon.png?v=2",
+          url: "https://draftlab.space",
+          logo: "https://draftlab.space/apple-touch-icon.png?v=2",
           description: "Learn AutoCAD step by step with guided lessons, hands-on projects, quizzes, and an AI tutor.",
         }),
       },

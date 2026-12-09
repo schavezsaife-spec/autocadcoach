@@ -104,7 +104,7 @@ describe("chatWithBackup", () => {
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const res = await chatWithBackup({ ...OPTS, useBackup: true });
     expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: "AutoCoach hit a snag — please try again." });
+    expect(await res.json()).toEqual({ error: "AI Coach hit a snag — please try again." });
     errSpy.mockRestore();
   });
 
@@ -114,7 +114,7 @@ describe("chatWithBackup", () => {
     genMock.mockRejectedValue(new TimeoutError("backup timed out"));
     const res = await chatWithBackup({ ...OPTS, useBackup: true });
     expect(res.status).toBe(504);
-    expect(await res.json()).toEqual({ error: "AutoCoach took too long — please try again." });
+    expect(await res.json()).toEqual({ error: "AI Coach took too long — please try again." });
   });
 
   it("backup payment_required → 402 credits message", async () => {
@@ -144,7 +144,7 @@ describe("chatWithBackup", () => {
     genMock.mockRejectedValue(new AuthenticationError("bad key"));
     const res = await chatWithBackup({ ...OPTS, useBackup: true });
     expect(res.status).toBe(500);
-    expect(await res.json()).toEqual({ error: "AutoCoach isn't configured yet." });
+    expect(await res.json()).toEqual({ error: "AI Coach isn't configured yet." });
   });
 
   it("backup disabled → 503 retries once then 502; backup never called", async () => {

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: i18n.t("meta:resetDesc") },
       { name: "robots", content: "noindex,nofollow" },
       { property: "og:title", content: i18n.t("meta:resetTitle") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/reset-password" },
+      { property: "og:url", content: "https://draftlab.space/reset-password" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/reset-password" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/reset-password" }],
   }),
   component: ResetPasswordPage,
 });

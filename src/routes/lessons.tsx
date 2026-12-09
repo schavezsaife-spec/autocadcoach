@@ -18,10 +18,10 @@ export const Route = createFileRoute("/lessons")({
       { name: "description", content: i18n.t("meta:lessonsDesc") },
       { property: "og:title", content: i18n.t("meta:lessonsTitle") },
       { property: "og:description", content: i18n.t("meta:lessonsDesc") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/lessons" },
+      { property: "og:url", content: "https://draftlab.space/lessons" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/lessons" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/lessons" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/lessons")({
           itemListElement: lessons.map((l, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `https://autocadcoach.lovable.app/lessons/${l.id}`,
+            url: `https://draftlab.space/lessons/${l.id}`,
             name: l.title,
           })),
         }),

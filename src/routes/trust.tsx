@@ -11,7 +11,7 @@ export const Route = createFileRoute("/trust")({
       { title: i18n.t("meta:trustTitle") },
       { name: "description", content: i18n.t("meta:trustDesc") },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/trust" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/trust" }],
   }),
   component: TrustPage,
 });

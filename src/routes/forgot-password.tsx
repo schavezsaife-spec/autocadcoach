@@ -18,9 +18,9 @@ export const Route = createFileRoute("/forgot-password")({
       { name: "description", content: i18n.t("meta:forgotDesc") },
       { name: "robots", content: "noindex,nofollow" },
       { property: "og:title", content: i18n.t("meta:forgotTitle") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/forgot-password" },
+      { property: "og:url", content: "https://draftlab.space/forgot-password" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/forgot-password" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/forgot-password" }],
   }),
   component: ForgotPasswordPage,
 });

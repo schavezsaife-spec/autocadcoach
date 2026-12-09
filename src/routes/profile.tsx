@@ -23,9 +23,9 @@ export const Route = createFileRoute("/profile")({
       { name: "description", content: i18n.t("meta:profileDesc") },
       { name: "robots", content: "noindex,nofollow" },
       { property: "og:title", content: i18n.t("meta:profileTitle") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/profile" },
+      { property: "og:url", content: "https://draftlab.space/profile" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/profile" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/profile" }],
   }),
   component: ProfilePage,
 });

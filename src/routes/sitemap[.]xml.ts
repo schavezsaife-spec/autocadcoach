@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lessons, projects } from "@/lib/coach-data";
 
-const BASE_URL = "https://autocadcoach.lovable.app";
+const BASE_URL = "https://draftlab.space";
 
 interface SitemapEntry {
   path: string;

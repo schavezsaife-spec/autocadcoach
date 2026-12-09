@@ -26,9 +26,9 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: i18n.t("meta:authDesc") },
       { property: "og:title", content: i18n.t("meta:authTitle") },
       { property: "og:description", content: i18n.t("meta:authDesc") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/auth" },
+      { property: "og:url", content: "https://draftlab.space/auth" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/auth" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/auth" }],
   }),
   component: AuthPage,
 });

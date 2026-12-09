@@ -26,7 +26,7 @@ export type ActiveLightboxImage = { src: string; alt: string } | null;
 export const Route = createFileRoute("/lessons/$id")({
   head: ({ params }) => {
     const lesson = lessons.find((l) => l.id === params.id);
-    const url = `https://autocadcoach.lovable.app/lessons/${params.id}`;
+    const url = `https://draftlab.space/lessons/${params.id}`;
     const title = lesson ? `${lesson.title} — DraftLab` : i18n.t("meta:lessonFallbackTitle");
     const description = lesson?.description ?? i18n.t("meta:lessonFallbackDesc");
     return {
@@ -58,12 +58,12 @@ export const Route = createFileRoute("/lessons/$id")({
                 isPartOf: {
                   "@type": "Course",
                   name: "DraftLab",
-                  url: "https://autocadcoach.lovable.app/lessons",
+                  url: "https://draftlab.space/lessons",
                 },
                 provider: {
                   "@type": "Organization",
                   name: "DraftLab",
-                  url: "https://autocadcoach.lovable.app",
+                  url: "https://draftlab.space",
                 },
               }),
             },

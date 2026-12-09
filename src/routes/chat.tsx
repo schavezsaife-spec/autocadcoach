@@ -22,10 +22,10 @@ export const Route = createFileRoute("/chat")({
       { name: "description", content: i18n.t("meta:chatDesc") },
       { property: "og:title", content: i18n.t("meta:chatTitle") },
       { property: "og:description", content: i18n.t("meta:chatDesc") },
-      { property: "og:url", content: "https://autocadcoach.lovable.app/chat" },
+      { property: "og:url", content: "https://draftlab.space/chat" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://autocadcoach.lovable.app/chat" }],
+    links: [{ rel: "canonical", href: "https://draftlab.space/chat" }],
   }),
   component: CoachPage,
 });
@@ -90,7 +90,7 @@ function CoachPage() {
         </TabsList>
         <TabsContent value="ask" className="flex-1 min-h-0 mt-4">
           <GuestGate isAuthenticated={isAuthed} loading={authLoading} message={t("gate:chatMessage")}>
-            <AskAutoCoach />
+            <AskAICoach />
           </GuestGate>
         </TabsContent>
         <TabsContent value="troubleshoot" className="flex-1 min-h-0 mt-4 overflow-y-auto">
@@ -102,7 +102,7 @@ function CoachPage() {
   );
 }
 
-function AskAutoCoach() {
+function AskAICoach() {
   const { t, i18n: i18nHook } = useTranslation("chat");
   const rawSuggestions = t("suggestions", { returnObjects: true }) as unknown;
   const suggestions: string[] = Array.isArray(rawSuggestions) ? (rawSuggestions as string[]) : [];
@@ -158,7 +158,7 @@ function AskAutoCoach() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i18nHook.language]);
 
-  // Shows the failure as an AutoCoach bubble with a "Try again" button.
+  // Shows the failure as an AI Coach bubble with a "Try again" button.
   const showError = (content: string, text: string, status?: number) =>
     setMessages((m) => [
       ...m,
