@@ -1,5 +1,12 @@
 # DraftLab roadmap
 
+## Requested site fixes
+
+- [x] Remove unverified footer social links and hero learner row.
+- [x] Add the footer Contact email link.
+- [x] Link each feature card’s “Learn more” to its page.
+- [x] Give the 404 page its own browser title.
+
 ## Visitor growth
 
 - [x] Spanish beginner landing page at `/aprender-autocad` (live 2026-12-09)

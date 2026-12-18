@@ -7,14 +7,11 @@ import {
   BookOpen,
   Compass,
   Menu,
-  MessageCircle,
   Sparkles,
   Target,
   Trophy,
-  Twitter,
   Wrench,
   X,
-  Youtube,
 } from "lucide-react";
 import { useCoach } from "@/lib/coach-store";
 import { lessons } from "@/lib/coach-data";
@@ -24,6 +21,7 @@ import { LegalModal, useLegal } from "@/components/coach/LegalModal";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { TrademarkNotice } from "@/components/coach/TrademarkNotice";
+import { useSupportEmail } from "@/lib/support-email";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -388,30 +386,6 @@ function Hero({ isAuthed, nextLessonId }: { isAuthed: boolean; nextLessonId: str
           </p>
         )}
 
-        {/* Social proof */}
-        <div
-          className="fade-up mt-6 flex items-center justify-center gap-3 text-xs text-muted-foreground"
-          style={{ animationDelay: "1100ms" }}
-        >
-          <div className="flex -space-x-2">
-            {[
-              { i: "SC", c: "bg-primary/80" },
-              { i: "RJ", c: "bg-indigo-500/80" },
-              { i: "AM", c: "bg-violet-500/80" },
-            ].map((a) => (
-              <div
-                key={a.i}
-                className={cn(
-                  "size-6 rounded-full ring-2 ring-background grid place-items-center text-[10px] font-semibold text-white",
-                  a.c,
-                )}
-              >
-                {a.i}
-              </div>
-            ))}
-          </div>
-          <span>{t("socialProof")}</span>
-        </div>
       </div>
     </section>
   );
@@ -420,9 +394,9 @@ function Hero({ isAuthed, nextLessonId }: { isAuthed: boolean; nextLessonId: str
 function Features() {
   const { t } = useTranslation("landing");
   const items = [
-    { icon: BookOpen, title: t("feature1Title"), desc: t("feature1Desc") },
-    { icon: Wrench, title: t("feature2Title"), desc: t("feature2Desc") },
-    { icon: Compass, title: t("feature3Title"), desc: t("feature3Desc") },
+    { icon: BookOpen, title: t("feature1Title"), desc: t("feature1Desc"), to: "/lessons" as const },
+    { icon: Wrench, title: t("feature2Title"), desc: t("feature2Desc"), to: "/projects" as const },
+    { icon: Compass, title: t("feature3Title"), desc: t("feature3Desc"), to: "/chat" as const },
   ];
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-24">
@@ -446,9 +420,13 @@ function Features() {
             </div>
             <div className="mt-4 font-semibold text-lg">{f.title}</div>
             <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
-            <div className="mt-4 text-primary text-sm font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
+            <Link
+              to={f.to}
+              aria-label={`${t("learnMore")} ${f.title}`}
+              className="mt-4 inline-block text-primary text-sm font-medium sm:opacity-0 sm:-translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 focus-visible:opacity-100 focus-visible:translate-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 rounded-sm transition-all"
+            >
               {t("learnMore")}
-            </div>
+            </Link>
           </article>
         ))}
       </div>
@@ -545,6 +523,7 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
   const { t } = useTranslation("landing");
   const { state, set } = useCoach();
   const currentLang = state.language;
+  const email = useSupportEmail();
 
   const legalLinkBase =
     "text-sm text-muted-foreground hover:text-foreground transition-colors " +
@@ -561,35 +540,6 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
               <span className="font-semibold">DraftLab</span>
             </div>
             <p className="text-sm text-muted-foreground">{t("footerBrand")}</p>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X (Twitter)"
-                className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-              >
-                <Twitter className="size-4" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-              >
-                <Youtube className="size-4" />
-              </a>
-              <a
-                href="https://discord.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Discord"
-                className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-              >
-                <MessageCircle className="size-4" />
-              </a>
-            </div>
             <div>
               <Link
                 to="/auth"
@@ -694,6 +644,13 @@ function Footer({ legal }: { legal: ReturnType<typeof useLegal> }) {
                   {t("footerTrust")}
                 </button>
               </li>
+              {email && (
+                <li>
+                  <a href={`mailto:${email}`} className={legalLinkBase}>
+                    {t("legal:sectionContact", { ns: "legal" })}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
