@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "run_id": "01a2c2b5-170a-75a4-9863-8440500a909f",
+  "refreshed_at": "2026-12-29T16:51:25.490791601Z",
+  "nudged_at": "2026-12-29T16:45:05.56Z",
+  "title": "Next steps so beginners draw real things in AutoCAD",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 34
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "answer-beginner-questions-forum",
+      "lane": "reach",
+      "title": "Answer beginner questions on Reddit's AutoCAD forum",
+      "status": "open",
+      "why": "33 of 34 visits this week came with no known source and 1 from Google, so almost no new beginners find DraftLab yet.",
+      "problem": "Few AutoCAD beginners find DraftLab to start a lesson",
+      "cause": "Beginners ask where to start in AutoCAD forums, but DraftLab doesn't show up there, so they never reach the free lessons.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Lessons completed each week",
+        "window_days": 28
+      },
+      "cta": "Plan my forum answers",
+      "change": "Answer 3 beginner questions a week on r/AutoCAD, pointing to the free first lessons where it fits.",
+      "message": "Help me answer beginner questions on Reddit's AutoCAD forum so more beginners find DraftLab's free lessons. 33 of 34 visits this week had no known source. Check the forum's rules first and draft answers in English, plus Spanish where a Spanish group fits. Step answer-beginner-questions-forum in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-22 to 2026-12-29: 34 human visits (1 automated left out), 33 with no known source, 1 from Google; 30 visits the 7 days before. The marketing research lists answering beginner threads on r/AutoCAD and r/MechanicalEngineering as its next open action, with each group's rules not yet checked. The owner's priority audience is AutoCAD beginners, English- and Spanish-speaking. Brand is DraftLab; use AutoCAD only for the software. Use the marketing skill; answers must help first and follow each group's self-promotion rules."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the app for bugs",
+      "status": "open",
+      "problem": "The app hasn't had a bug check yet",
+      "cause": "A bug check looks through the app and lists what is broken, so you can pick what to fix before more learners arrive.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check the app for bugs",
+      "change": "Run a bug check across the lessons, sign-up and dashboard, then pick which findings to fix.",
+      "message": "Check my app for bugs and list what you find so I can pick what to fix. No bug check has run on DraftLab yet. Step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "No bug check has ever run; the project has 248 files, signs learners in and saves their lesson progress. No open Project monitoring findings and no runtime errors recorded 2026-12-22 to 2026-12-29. Use the check-for-bugs skill; list findings only, fix nothing unasked."
+    },
+    {
+      "id": "lesson-video-home-page",
+      "lane": "reach",
+      "title": "Make a short video of a lesson for the home page",
+      "status": "open",
+      "problem": "New visitors can't see a lesson in action before signing up",
+      "cause": "The home page only describes the hands-on lessons and AI Coach in words and pictures, so beginners can't see what learning here feels like.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Lessons completed each week",
+        "window_days": 28
+      },
+      "cta": "Make a lesson video",
+      "change": "Add a 30-second video of a beginner finishing a lesson to the top of the home page.",
+      "message": "Make a short video showing a beginner going through a DraftLab lesson and put it on the home page. The site has no video yet and only describes the lessons. Step lesson-video-home-page in .lovable/north-star/next-steps.json.",
+      "context": "The app has no video anywhere. The home page was opened in 7 of 34 visits this week. A video spends credits. Use the video-router skill; show a free lesson (one of the first 3), its quiz and the Mark complete moment. Brand is DraftLab; AutoCAD only for the software."
+    },
+    {
+      "id": "save-lesson-completion-dates",
+      "lane": "measurement",
+      "title": "See how many lessons learners finish each week",
+      "status": "open",
+      "problem": "You can't see how many lessons learners finish each week",
+      "cause": "The app remembers which lessons each learner finished, but not when, so weekly finished lessons can't be counted.",
+      "kind": "instrumentation",
+      "source": "code",
+      "target": {
+        "metric": "Lessons completed each week",
+        "window_days": 14
+      },
+      "cta": "Track lessons each week",
+      "change": "Record the day each lesson is marked complete, so you can see finished lessons per week.",
+      "message": "Record when each lesson is finished so I can see how many lessons learners complete each week. Today the app saves which lessons are done but not the date. Step save-lesson-completion-dates in .lovable/north-star/next-steps.json.",
+      "context": "The north star's metric is Lessons completed each week. Saved progress keeps only the list of finished lessons and the last active day, so finished lessons per week cannot be counted, and no custom event marks a finished lesson (none recorded 2026-12-22 to 2026-12-29). Lesson completion happens when a signed-in learner who passed the quiz presses Mark complete on the lesson page. Use the user-app-events-instrumentation skill to add an event for a finished lesson, and keep a dated record of each completion."
+    }
+  ]
+}
